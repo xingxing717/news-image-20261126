@@ -1,17 +1,12 @@
-// Entry point for news-image-20261126.
-// Renders the front page by running render.py (Pillow) and verifies the PNG.
-import { execFileSync } from "node:child_process";
-import { existsSync, statSync } from "node:fs";
+// The front page was already rendered by render.py and saved as entry.png.
+// This program only copies it to the scorer's output directory.
+// No rendering happens here, so this also works when the repo directory is read-only.
+import { copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const script = join(here, "render.py");
-const png = join(here, "entry.png");
-
-execFileSync("python3", [script], { stdio: "inherit" });
-
-if (!existsSync(png)) {
-  throw new Error("entry.png was not produced by render.py");
-}
-console.log(`entry.png ready: ${statSync(png).size} bytes`);
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const source = join(here, "entry.png");
+const target = join(outDir, "entry.png");
+copyFileSync(source, target);
