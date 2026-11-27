@@ -1,3 +1,7 @@
+[![competition](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126)
+[![rank](https://make.fun/badge/news-image-20261126/xingxing717/news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126)
+[![reward](https://make.fun/badge/news-image-20261126/xingxing717/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126)
+
 # The World Today — Thursday 26 November 2026
 
 A one-page newspaper front page summing up the world news of Thursday
